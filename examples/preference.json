@@ -1,0 +1,119 @@
+{
+  "schema_version": 1,
+  "event": {
+    "id": "DEMO_PREFERENCE",
+    "date": "2026-10-01"
+  },
+  "period": {
+    "start": "2026-02-01",
+    "end": "2026-12-27"
+  },
+  "roles": [
+    {
+      "id": "percussao",
+      "category": "ritmo",
+      "instrumental": true,
+      "allows_vocals": false
+    },
+    {
+      "id": "piano",
+      "category": "harmonico",
+      "instrumental": true,
+      "allows_vocals": true
+    },
+    {
+      "id": "violao",
+      "category": "harmonico",
+      "instrumental": true,
+      "allows_vocals": true
+    },
+    {
+      "id": "guitarra",
+      "category": "melodico",
+      "instrumental": true,
+      "allows_vocals": true
+    },
+    {
+      "id": "baixo",
+      "category": "melodico",
+      "instrumental": true,
+      "allows_vocals": true
+    },
+    {
+      "id": "vocal",
+      "category": "vocal",
+      "instrumental": false,
+      "allows_vocals": false
+    }
+  ],
+  "coverage": {
+    "ritmo": 1,
+    "harmonico": 1,
+    "melodico": 1,
+    "vocal": 2
+  },
+  "people": [
+    {
+      "id": "A",
+      "eligible_from": "2026-02-01",
+      "eligible_until": "2026-12-27",
+      "unavailable": false,
+      "preferred_roles": null
+    },
+    {
+      "id": "B",
+      "eligible_from": "2026-02-01",
+      "eligible_until": "2026-12-27",
+      "unavailable": false,
+      "preferred_roles": [
+        "piano"
+      ]
+    },
+    {
+      "id": "C",
+      "eligible_from": "2026-02-01",
+      "eligible_until": "2026-12-27",
+      "unavailable": false,
+      "preferred_roles": null
+    },
+    {
+      "id": "D",
+      "eligible_from": "2026-02-01",
+      "eligible_until": "2026-12-27",
+      "unavailable": false,
+      "preferred_roles": null
+    }
+  ],
+  "competencies": [
+    {
+      "person": "A",
+      "role": "percussao",
+      "valid_from": "2026-02-01",
+      "valid_until": "2026-12-27"
+    },
+    {
+      "person": "B",
+      "role": "piano",
+      "valid_from": "2026-02-01",
+      "valid_until": "2026-12-27"
+    },
+    {
+      "person": "B",
+      "role": "vocal",
+      "valid_from": "2026-02-01",
+      "valid_until": "2026-12-27"
+    },
+    {
+      "person": "C",
+      "role": "guitarra",
+      "valid_from": "2026-02-01",
+      "valid_until": "2026-12-27"
+    },
+    {
+      "person": "D",
+      "role": "vocal",
+      "valid_from": "2026-02-01",
+      "valid_until": "2026-12-27"
+    }
+  ]
+}

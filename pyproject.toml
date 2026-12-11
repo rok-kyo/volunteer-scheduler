@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "volunteer-scheduler-demo"
+version = "0.1.0"
+description = "A thesis prototype for volunteer scheduling with explicit rules and CP-SAT"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.12,<3.13"
+authors = [{name = "Caio Vilela da Rocha"}]
+dependencies = ["ortools==9.14.6206"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.12",
+]
+
+[project.scripts]
+volunteer-scheduler = "volunteer_scheduler.cli:main"
+
+[tool.setuptools]
+include-package-data = false
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["volunteer_scheduler", "volunteer_scheduler.*"]
+namespaces = false
+
+[tool.setuptools.package-data]
+volunteer_scheduler = ["config/*.json"]

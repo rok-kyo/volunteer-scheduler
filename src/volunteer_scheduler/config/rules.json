@@ -1,0 +1,367 @@
+{
+  "versao": "2026-10-24-se-1",
+  "regras": [
+    {
+      "id": "RC01_constatar",
+      "prioridade": 100,
+      "fontes": [
+        "docs/rules.md#rc01"
+      ],
+      "quando": [
+        {
+          "predicado": "pessoa",
+          "campos": {
+            "pessoa": "$pessoa",
+            "elegivel": false
+          }
+        }
+      ],
+      "entao": [
+        {
+          "tipo": "afirmar",
+          "predicado": "inelegivel",
+          "campos": {
+            "pessoa": "$pessoa"
+          }
+        }
+      ]
+    },
+    {
+      "id": "RC01_proibir",
+      "prioridade": 90,
+      "fontes": [
+        "docs/rules.md#rc01"
+      ],
+      "quando": [
+        {
+          "predicado": "inelegivel",
+          "campos": {
+            "pessoa": "$pessoa"
+          }
+        },
+        {
+          "predicado": "par",
+          "campos": {
+            "pessoa": "$pessoa",
+            "funcao": "$funcao",
+            "data": "$data"
+          }
+        }
+      ],
+      "entao": [
+        {
+          "tipo": "concluir",
+          "regra": "RC01",
+          "chave": "{pessoa}/{funcao}",
+          "classe": "proibicao",
+          "pares": [
+            [
+              "$pessoa",
+              "$funcao"
+            ]
+          ],
+          "valor": 0,
+          "motivo": "{pessoa} fora da elegibilidade em {data}."
+        }
+      ]
+    },
+    {
+      "id": "RC02_constatar",
+      "prioridade": 100,
+      "fontes": [
+        "docs/rules.md#rc02"
+      ],
+      "quando": [
+        {
+          "predicado": "pessoa",
+          "campos": {
+            "pessoa": "$pessoa",
+            "restricao_ativa": true
+          }
+        }
+      ],
+      "entao": [
+        {
+          "tipo": "afirmar",
+          "predicado": "indisponivel",
+          "campos": {
+            "pessoa": "$pessoa"
+          }
+        }
+      ]
+    },
+    {
+      "id": "RC02_proibir",
+      "prioridade": 90,
+      "fontes": [
+        "docs/rules.md#rc02"
+      ],
+      "quando": [
+        {
+          "predicado": "indisponivel",
+          "campos": {
+            "pessoa": "$pessoa"
+          }
+        },
+        {
+          "predicado": "par",
+          "campos": {
+            "pessoa": "$pessoa",
+            "funcao": "$funcao"
+          }
+        }
+      ],
+      "entao": [
+        {
+          "tipo": "concluir",
+          "regra": "RC02",
+          "chave": "{pessoa}/{funcao}",
+          "classe": "proibicao",
+          "pares": [
+            [
+              "$pessoa",
+              "$funcao"
+            ]
+          ],
+          "valor": 0,
+          "motivo": "{pessoa} tem restrição ativa neste evento."
+        }
+      ]
+    },
+    {
+      "id": "RC03_proibir",
+      "prioridade": 80,
+      "fontes": [
+        "docs/rules.md#rc03"
+      ],
+      "quando": [
+        {
+          "predicado": "par",
+          "campos": {
+            "pessoa": "$pessoa",
+            "funcao": "$funcao",
+            "habilitado": false
+          }
+        }
+      ],
+      "entao": [
+        {
+          "tipo": "concluir",
+          "regra": "RC03",
+          "chave": "{pessoa}/{funcao}",
+          "classe": "proibicao",
+          "pares": [
+            [
+              "$pessoa",
+              "$funcao"
+            ]
+          ],
+          "valor": 0,
+          "motivo": "Sem habilitação vigente cadastrada para {pessoa}/{funcao}."
+        }
+      ]
+    },
+    {
+      "id": "RC04_limitar",
+      "prioridade": 70,
+      "fontes": [
+        "docs/rules.md#rc04"
+      ],
+      "quando": [
+        {
+          "predicado": "grupo_instrumental",
+          "campos": {
+            "pessoa": "$pessoa",
+            "pares": "$pares"
+          }
+        }
+      ],
+      "entao": [
+        {
+          "tipo": "concluir",
+          "regra": "RC04",
+          "chave": "$pessoa",
+          "classe": "limite_instrumental",
+          "pares": "$pares",
+          "valor": 1,
+          "motivo": "{pessoa}: no máximo um instrumento."
+        }
+      ]
+    },
+    {
+      "id": "RC05_incompatibilizar",
+      "prioridade": 70,
+      "fontes": [
+        "docs/rules.md#rc05"
+      ],
+      "quando": [
+        {
+          "predicado": "pessoa",
+          "campos": {
+            "pessoa": "$pessoa"
+          }
+        },
+        {
+          "predicado": "funcao",
+          "campos": {
+            "funcao": "$funcao",
+            "instrumental": true,
+            "permite_vocal": false
+          }
+        }
+      ],
+      "entao": [
+        {
+          "tipo": "concluir",
+          "regra": "RC05",
+          "chave": "{pessoa}/{funcao}",
+          "classe": "incompatibilidade",
+          "pares": [
+            [
+              "$pessoa",
+              "$funcao"
+            ],
+            [
+              "$pessoa",
+              "vocal"
+            ]
+          ],
+          "valor": 1,
+          "motivo": "{pessoa}: {funcao} não acumula vocal."
+        }
+      ]
+    },
+    {
+      "id": "RC06_cobrir",
+      "prioridade": 60,
+      "fontes": [
+        "docs/rules.md#rc06"
+      ],
+      "quando": [
+        {
+          "predicado": "cobertura",
+          "campos": {
+            "categoria": "$categoria",
+            "minimo": "$minimo",
+            "pares": "$pares"
+          }
+        }
+      ],
+      "entao": [
+        {
+          "tipo": "concluir",
+          "regra": "RC06",
+          "chave": "$categoria",
+          "classe": "cobertura",
+          "pares": "$pares",
+          "valor": "$minimo",
+          "motivo": "Categoria {categoria}: mínimo {minimo}."
+        }
+      ]
+    },
+    {
+      "id": "RC07_sem_preferencia",
+      "prioridade": 50,
+      "fontes": [
+        "docs/rules.md#rc07"
+      ],
+      "quando": [
+        {
+          "predicado": "par",
+          "campos": {
+            "pessoa": "$pessoa",
+            "funcao": "$funcao",
+            "habilitado": true,
+            "sem_preferencia": true
+          }
+        }
+      ],
+      "entao": [
+        {
+          "tipo": "concluir",
+          "regra": "RC07",
+          "chave": "{pessoa}/{funcao}",
+          "classe": "custo",
+          "pares": [
+            [
+              "$pessoa",
+              "$funcao"
+            ]
+          ],
+          "valor": 0,
+          "motivo": "Custo 0 para {pessoa}/{funcao}: sem preferência."
+        }
+      ]
+    },
+    {
+      "id": "RC07_preferida",
+      "prioridade": 50,
+      "fontes": [
+        "docs/rules.md#rc07"
+      ],
+      "quando": [
+        {
+          "predicado": "par",
+          "campos": {
+            "pessoa": "$pessoa",
+            "funcao": "$funcao",
+            "habilitado": true,
+            "sem_preferencia": false,
+            "preferida": true
+          }
+        }
+      ],
+      "entao": [
+        {
+          "tipo": "concluir",
+          "regra": "RC07",
+          "chave": "{pessoa}/{funcao}",
+          "classe": "custo",
+          "pares": [
+            [
+              "$pessoa",
+              "$funcao"
+            ]
+          ],
+          "valor": 0,
+          "motivo": "Custo 0 para {pessoa}/{funcao}: função preferida."
+        }
+      ]
+    },
+    {
+      "id": "RC07_nao_preferida",
+      "prioridade": 50,
+      "fontes": [
+        "docs/rules.md#rc07"
+      ],
+      "quando": [
+        {
+          "predicado": "par",
+          "campos": {
+            "pessoa": "$pessoa",
+            "funcao": "$funcao",
+            "habilitado": true,
+            "sem_preferencia": false,
+            "preferida": false
+          }
+        }
+      ],
+      "entao": [
+        {
+          "tipo": "concluir",
+          "regra": "RC07",
+          "chave": "{pessoa}/{funcao}",
+          "classe": "custo",
+          "pares": [
+            [
+              "$pessoa",
+              "$funcao"
+            ]
+          ],
+          "valor": 1,
+          "motivo": "Custo 1 para {pessoa}/{funcao}: outra função habilitada."
+        }
+      ]
+    }
+  ]
+}

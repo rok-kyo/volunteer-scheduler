@@ -1,0 +1,948 @@
+{
+  "schema_version": 1,
+  "scenario": {
+    "id": "DEMO_BASIC",
+    "sha256": "b2f1949bd7f182e81e515a86c2bd51c2f3d538dcac0576bec467d32c5640d058"
+  },
+  "solver": {
+    "status": "OPTIMAL",
+    "cost": 0,
+    "best_bound": 0.0,
+    "seconds": 0.005018800002289936,
+    "parameters": {
+      "time_limit_seconds": 30.0,
+      "seed": 42,
+      "workers": 1
+    }
+  },
+  "assignments": [
+    {
+      "person": "A",
+      "role": "percussao"
+    },
+    {
+      "person": "B",
+      "role": "piano"
+    },
+    {
+      "person": "B",
+      "role": "vocal"
+    },
+    {
+      "person": "C",
+      "role": "guitarra"
+    },
+    {
+      "person": "D",
+      "role": "vocal"
+    }
+  ],
+  "verification": {
+    "conformant": true,
+    "cost": 0,
+    "violations": [],
+    "coverage": [
+      {
+        "category": "ritmo",
+        "minimum": 1,
+        "actual": 1
+      },
+      {
+        "category": "harmonico",
+        "minimum": 1,
+        "actual": 1
+      },
+      {
+        "category": "melodico",
+        "minimum": 1,
+        "actual": 1
+      },
+      {
+        "category": "vocal",
+        "minimum": 2,
+        "actual": 2
+      }
+    ],
+    "people": 4,
+    "assignments": 5
+  },
+  "trace": {
+    "rules_sha256": "09b4d1ce5ded4011a8be0274f976d2b5092ef6342e326acd60d5e008e90bc9b5",
+    "fired_rules": [
+      "RC03_proibir",
+      "RC03_proibir",
+      "RC03_proibir",
+      "RC03_proibir",
+      "RC03_proibir",
+      "RC03_proibir",
+      "RC03_proibir",
+      "RC03_proibir",
+      "RC03_proibir",
+      "RC03_proibir",
+      "RC03_proibir",
+      "RC03_proibir",
+      "RC03_proibir",
+      "RC03_proibir",
+      "RC03_proibir",
+      "RC03_proibir",
+      "RC03_proibir",
+      "RC03_proibir",
+      "RC03_proibir",
+      "RC04_limitar",
+      "RC04_limitar",
+      "RC04_limitar",
+      "RC04_limitar",
+      "RC05_incompatibilizar",
+      "RC05_incompatibilizar",
+      "RC05_incompatibilizar",
+      "RC05_incompatibilizar",
+      "RC06_cobrir",
+      "RC06_cobrir",
+      "RC06_cobrir",
+      "RC06_cobrir",
+      "RC07_sem_preferencia",
+      "RC07_sem_preferencia",
+      "RC07_sem_preferencia",
+      "RC07_sem_preferencia",
+      "RC07_sem_preferencia"
+    ],
+    "conclusions": [
+      {
+        "id": "DEMO_BASIC:RC03:A/baixo",
+        "rule": "RC03",
+        "type": "proibicao",
+        "pairs": [
+          {
+            "person": "A",
+            "role": "baixo"
+          }
+        ],
+        "value": 0,
+        "reason": "Sem habilitação vigente cadastrada para A/baixo.",
+        "sources": [
+          "scenario:DEMO_BASIC:people:A",
+          "fatos:DEMO_BASIC:sem_habilitacao_vigente:A/baixo",
+          "docs/rules.md#rc03"
+        ],
+        "model_target": "restricao:0"
+      },
+      {
+        "id": "DEMO_BASIC:RC03:A/guitarra",
+        "rule": "RC03",
+        "type": "proibicao",
+        "pairs": [
+          {
+            "person": "A",
+            "role": "guitarra"
+          }
+        ],
+        "value": 0,
+        "reason": "Sem habilitação vigente cadastrada para A/guitarra.",
+        "sources": [
+          "scenario:DEMO_BASIC:people:A",
+          "fatos:DEMO_BASIC:sem_habilitacao_vigente:A/guitarra",
+          "docs/rules.md#rc03"
+        ],
+        "model_target": "restricao:1"
+      },
+      {
+        "id": "DEMO_BASIC:RC03:A/piano",
+        "rule": "RC03",
+        "type": "proibicao",
+        "pairs": [
+          {
+            "person": "A",
+            "role": "piano"
+          }
+        ],
+        "value": 0,
+        "reason": "Sem habilitação vigente cadastrada para A/piano.",
+        "sources": [
+          "scenario:DEMO_BASIC:people:A",
+          "fatos:DEMO_BASIC:sem_habilitacao_vigente:A/piano",
+          "docs/rules.md#rc03"
+        ],
+        "model_target": "restricao:2"
+      },
+      {
+        "id": "DEMO_BASIC:RC03:A/violao",
+        "rule": "RC03",
+        "type": "proibicao",
+        "pairs": [
+          {
+            "person": "A",
+            "role": "violao"
+          }
+        ],
+        "value": 0,
+        "reason": "Sem habilitação vigente cadastrada para A/violao.",
+        "sources": [
+          "scenario:DEMO_BASIC:people:A",
+          "fatos:DEMO_BASIC:sem_habilitacao_vigente:A/violao",
+          "docs/rules.md#rc03"
+        ],
+        "model_target": "restricao:3"
+      },
+      {
+        "id": "DEMO_BASIC:RC03:A/vocal",
+        "rule": "RC03",
+        "type": "proibicao",
+        "pairs": [
+          {
+            "person": "A",
+            "role": "vocal"
+          }
+        ],
+        "value": 0,
+        "reason": "Sem habilitação vigente cadastrada para A/vocal.",
+        "sources": [
+          "scenario:DEMO_BASIC:people:A",
+          "fatos:DEMO_BASIC:sem_habilitacao_vigente:A/vocal",
+          "docs/rules.md#rc03"
+        ],
+        "model_target": "restricao:4"
+      },
+      {
+        "id": "DEMO_BASIC:RC03:B/baixo",
+        "rule": "RC03",
+        "type": "proibicao",
+        "pairs": [
+          {
+            "person": "B",
+            "role": "baixo"
+          }
+        ],
+        "value": 0,
+        "reason": "Sem habilitação vigente cadastrada para B/baixo.",
+        "sources": [
+          "scenario:DEMO_BASIC:people:B",
+          "fatos:DEMO_BASIC:sem_habilitacao_vigente:B/baixo",
+          "docs/rules.md#rc03"
+        ],
+        "model_target": "restricao:5"
+      },
+      {
+        "id": "DEMO_BASIC:RC03:B/guitarra",
+        "rule": "RC03",
+        "type": "proibicao",
+        "pairs": [
+          {
+            "person": "B",
+            "role": "guitarra"
+          }
+        ],
+        "value": 0,
+        "reason": "Sem habilitação vigente cadastrada para B/guitarra.",
+        "sources": [
+          "scenario:DEMO_BASIC:people:B",
+          "fatos:DEMO_BASIC:sem_habilitacao_vigente:B/guitarra",
+          "docs/rules.md#rc03"
+        ],
+        "model_target": "restricao:6"
+      },
+      {
+        "id": "DEMO_BASIC:RC03:B/percussao",
+        "rule": "RC03",
+        "type": "proibicao",
+        "pairs": [
+          {
+            "person": "B",
+            "role": "percussao"
+          }
+        ],
+        "value": 0,
+        "reason": "Sem habilitação vigente cadastrada para B/percussao.",
+        "sources": [
+          "scenario:DEMO_BASIC:people:B",
+          "fatos:DEMO_BASIC:sem_habilitacao_vigente:B/percussao",
+          "docs/rules.md#rc03"
+        ],
+        "model_target": "restricao:7"
+      },
+      {
+        "id": "DEMO_BASIC:RC03:B/violao",
+        "rule": "RC03",
+        "type": "proibicao",
+        "pairs": [
+          {
+            "person": "B",
+            "role": "violao"
+          }
+        ],
+        "value": 0,
+        "reason": "Sem habilitação vigente cadastrada para B/violao.",
+        "sources": [
+          "scenario:DEMO_BASIC:people:B",
+          "fatos:DEMO_BASIC:sem_habilitacao_vigente:B/violao",
+          "docs/rules.md#rc03"
+        ],
+        "model_target": "restricao:8"
+      },
+      {
+        "id": "DEMO_BASIC:RC03:C/baixo",
+        "rule": "RC03",
+        "type": "proibicao",
+        "pairs": [
+          {
+            "person": "C",
+            "role": "baixo"
+          }
+        ],
+        "value": 0,
+        "reason": "Sem habilitação vigente cadastrada para C/baixo.",
+        "sources": [
+          "scenario:DEMO_BASIC:people:C",
+          "fatos:DEMO_BASIC:sem_habilitacao_vigente:C/baixo",
+          "docs/rules.md#rc03"
+        ],
+        "model_target": "restricao:9"
+      },
+      {
+        "id": "DEMO_BASIC:RC03:C/percussao",
+        "rule": "RC03",
+        "type": "proibicao",
+        "pairs": [
+          {
+            "person": "C",
+            "role": "percussao"
+          }
+        ],
+        "value": 0,
+        "reason": "Sem habilitação vigente cadastrada para C/percussao.",
+        "sources": [
+          "scenario:DEMO_BASIC:people:C",
+          "fatos:DEMO_BASIC:sem_habilitacao_vigente:C/percussao",
+          "docs/rules.md#rc03"
+        ],
+        "model_target": "restricao:10"
+      },
+      {
+        "id": "DEMO_BASIC:RC03:C/piano",
+        "rule": "RC03",
+        "type": "proibicao",
+        "pairs": [
+          {
+            "person": "C",
+            "role": "piano"
+          }
+        ],
+        "value": 0,
+        "reason": "Sem habilitação vigente cadastrada para C/piano.",
+        "sources": [
+          "scenario:DEMO_BASIC:people:C",
+          "fatos:DEMO_BASIC:sem_habilitacao_vigente:C/piano",
+          "docs/rules.md#rc03"
+        ],
+        "model_target": "restricao:11"
+      },
+      {
+        "id": "DEMO_BASIC:RC03:C/violao",
+        "rule": "RC03",
+        "type": "proibicao",
+        "pairs": [
+          {
+            "person": "C",
+            "role": "violao"
+          }
+        ],
+        "value": 0,
+        "reason": "Sem habilitação vigente cadastrada para C/violao.",
+        "sources": [
+          "scenario:DEMO_BASIC:people:C",
+          "fatos:DEMO_BASIC:sem_habilitacao_vigente:C/violao",
+          "docs/rules.md#rc03"
+        ],
+        "model_target": "restricao:12"
+      },
+      {
+        "id": "DEMO_BASIC:RC03:C/vocal",
+        "rule": "RC03",
+        "type": "proibicao",
+        "pairs": [
+          {
+            "person": "C",
+            "role": "vocal"
+          }
+        ],
+        "value": 0,
+        "reason": "Sem habilitação vigente cadastrada para C/vocal.",
+        "sources": [
+          "scenario:DEMO_BASIC:people:C",
+          "fatos:DEMO_BASIC:sem_habilitacao_vigente:C/vocal",
+          "docs/rules.md#rc03"
+        ],
+        "model_target": "restricao:13"
+      },
+      {
+        "id": "DEMO_BASIC:RC03:D/baixo",
+        "rule": "RC03",
+        "type": "proibicao",
+        "pairs": [
+          {
+            "person": "D",
+            "role": "baixo"
+          }
+        ],
+        "value": 0,
+        "reason": "Sem habilitação vigente cadastrada para D/baixo.",
+        "sources": [
+          "scenario:DEMO_BASIC:people:D",
+          "fatos:DEMO_BASIC:sem_habilitacao_vigente:D/baixo",
+          "docs/rules.md#rc03"
+        ],
+        "model_target": "restricao:14"
+      },
+      {
+        "id": "DEMO_BASIC:RC03:D/guitarra",
+        "rule": "RC03",
+        "type": "proibicao",
+        "pairs": [
+          {
+            "person": "D",
+            "role": "guitarra"
+          }
+        ],
+        "value": 0,
+        "reason": "Sem habilitação vigente cadastrada para D/guitarra.",
+        "sources": [
+          "scenario:DEMO_BASIC:people:D",
+          "fatos:DEMO_BASIC:sem_habilitacao_vigente:D/guitarra",
+          "docs/rules.md#rc03"
+        ],
+        "model_target": "restricao:15"
+      },
+      {
+        "id": "DEMO_BASIC:RC03:D/percussao",
+        "rule": "RC03",
+        "type": "proibicao",
+        "pairs": [
+          {
+            "person": "D",
+            "role": "percussao"
+          }
+        ],
+        "value": 0,
+        "reason": "Sem habilitação vigente cadastrada para D/percussao.",
+        "sources": [
+          "scenario:DEMO_BASIC:people:D",
+          "fatos:DEMO_BASIC:sem_habilitacao_vigente:D/percussao",
+          "docs/rules.md#rc03"
+        ],
+        "model_target": "restricao:16"
+      },
+      {
+        "id": "DEMO_BASIC:RC03:D/piano",
+        "rule": "RC03",
+        "type": "proibicao",
+        "pairs": [
+          {
+            "person": "D",
+            "role": "piano"
+          }
+        ],
+        "value": 0,
+        "reason": "Sem habilitação vigente cadastrada para D/piano.",
+        "sources": [
+          "scenario:DEMO_BASIC:people:D",
+          "fatos:DEMO_BASIC:sem_habilitacao_vigente:D/piano",
+          "docs/rules.md#rc03"
+        ],
+        "model_target": "restricao:17"
+      },
+      {
+        "id": "DEMO_BASIC:RC03:D/violao",
+        "rule": "RC03",
+        "type": "proibicao",
+        "pairs": [
+          {
+            "person": "D",
+            "role": "violao"
+          }
+        ],
+        "value": 0,
+        "reason": "Sem habilitação vigente cadastrada para D/violao.",
+        "sources": [
+          "scenario:DEMO_BASIC:people:D",
+          "fatos:DEMO_BASIC:sem_habilitacao_vigente:D/violao",
+          "docs/rules.md#rc03"
+        ],
+        "model_target": "restricao:18"
+      },
+      {
+        "id": "DEMO_BASIC:RC04:A",
+        "rule": "RC04",
+        "type": "limite_instrumental",
+        "pairs": [
+          {
+            "person": "A",
+            "role": "percussao"
+          },
+          {
+            "person": "A",
+            "role": "piano"
+          },
+          {
+            "person": "A",
+            "role": "violao"
+          },
+          {
+            "person": "A",
+            "role": "guitarra"
+          },
+          {
+            "person": "A",
+            "role": "baixo"
+          }
+        ],
+        "value": 1,
+        "reason": "A: no máximo um instrumento.",
+        "sources": [
+          "scenario:DEMO_BASIC:people:A",
+          "docs/rules.md#rc04"
+        ],
+        "model_target": "restricao:19"
+      },
+      {
+        "id": "DEMO_BASIC:RC04:B",
+        "rule": "RC04",
+        "type": "limite_instrumental",
+        "pairs": [
+          {
+            "person": "B",
+            "role": "percussao"
+          },
+          {
+            "person": "B",
+            "role": "piano"
+          },
+          {
+            "person": "B",
+            "role": "violao"
+          },
+          {
+            "person": "B",
+            "role": "guitarra"
+          },
+          {
+            "person": "B",
+            "role": "baixo"
+          }
+        ],
+        "value": 1,
+        "reason": "B: no máximo um instrumento.",
+        "sources": [
+          "scenario:DEMO_BASIC:people:B",
+          "docs/rules.md#rc04"
+        ],
+        "model_target": "restricao:20"
+      },
+      {
+        "id": "DEMO_BASIC:RC04:C",
+        "rule": "RC04",
+        "type": "limite_instrumental",
+        "pairs": [
+          {
+            "person": "C",
+            "role": "percussao"
+          },
+          {
+            "person": "C",
+            "role": "piano"
+          },
+          {
+            "person": "C",
+            "role": "violao"
+          },
+          {
+            "person": "C",
+            "role": "guitarra"
+          },
+          {
+            "person": "C",
+            "role": "baixo"
+          }
+        ],
+        "value": 1,
+        "reason": "C: no máximo um instrumento.",
+        "sources": [
+          "scenario:DEMO_BASIC:people:C",
+          "docs/rules.md#rc04"
+        ],
+        "model_target": "restricao:21"
+      },
+      {
+        "id": "DEMO_BASIC:RC04:D",
+        "rule": "RC04",
+        "type": "limite_instrumental",
+        "pairs": [
+          {
+            "person": "D",
+            "role": "percussao"
+          },
+          {
+            "person": "D",
+            "role": "piano"
+          },
+          {
+            "person": "D",
+            "role": "violao"
+          },
+          {
+            "person": "D",
+            "role": "guitarra"
+          },
+          {
+            "person": "D",
+            "role": "baixo"
+          }
+        ],
+        "value": 1,
+        "reason": "D: no máximo um instrumento.",
+        "sources": [
+          "scenario:DEMO_BASIC:people:D",
+          "docs/rules.md#rc04"
+        ],
+        "model_target": "restricao:22"
+      },
+      {
+        "id": "DEMO_BASIC:RC05:A/percussao",
+        "rule": "RC05",
+        "type": "incompatibilidade",
+        "pairs": [
+          {
+            "person": "A",
+            "role": "percussao"
+          },
+          {
+            "person": "A",
+            "role": "vocal"
+          }
+        ],
+        "value": 1,
+        "reason": "A: percussao não acumula vocal.",
+        "sources": [
+          "scenario:DEMO_BASIC:people:A",
+          "fatos:DEMO_BASIC:funcoes:percussao",
+          "docs/rules.md#rc05"
+        ],
+        "model_target": "restricao:23"
+      },
+      {
+        "id": "DEMO_BASIC:RC05:B/percussao",
+        "rule": "RC05",
+        "type": "incompatibilidade",
+        "pairs": [
+          {
+            "person": "B",
+            "role": "percussao"
+          },
+          {
+            "person": "B",
+            "role": "vocal"
+          }
+        ],
+        "value": 1,
+        "reason": "B: percussao não acumula vocal.",
+        "sources": [
+          "scenario:DEMO_BASIC:people:B",
+          "fatos:DEMO_BASIC:funcoes:percussao",
+          "docs/rules.md#rc05"
+        ],
+        "model_target": "restricao:24"
+      },
+      {
+        "id": "DEMO_BASIC:RC05:C/percussao",
+        "rule": "RC05",
+        "type": "incompatibilidade",
+        "pairs": [
+          {
+            "person": "C",
+            "role": "percussao"
+          },
+          {
+            "person": "C",
+            "role": "vocal"
+          }
+        ],
+        "value": 1,
+        "reason": "C: percussao não acumula vocal.",
+        "sources": [
+          "scenario:DEMO_BASIC:people:C",
+          "fatos:DEMO_BASIC:funcoes:percussao",
+          "docs/rules.md#rc05"
+        ],
+        "model_target": "restricao:25"
+      },
+      {
+        "id": "DEMO_BASIC:RC05:D/percussao",
+        "rule": "RC05",
+        "type": "incompatibilidade",
+        "pairs": [
+          {
+            "person": "D",
+            "role": "percussao"
+          },
+          {
+            "person": "D",
+            "role": "vocal"
+          }
+        ],
+        "value": 1,
+        "reason": "D: percussao não acumula vocal.",
+        "sources": [
+          "scenario:DEMO_BASIC:people:D",
+          "fatos:DEMO_BASIC:funcoes:percussao",
+          "docs/rules.md#rc05"
+        ],
+        "model_target": "restricao:26"
+      },
+      {
+        "id": "DEMO_BASIC:RC06:harmonico",
+        "rule": "RC06",
+        "type": "cobertura",
+        "pairs": [
+          {
+            "person": "A",
+            "role": "piano"
+          },
+          {
+            "person": "A",
+            "role": "violao"
+          },
+          {
+            "person": "B",
+            "role": "piano"
+          },
+          {
+            "person": "B",
+            "role": "violao"
+          },
+          {
+            "person": "C",
+            "role": "piano"
+          },
+          {
+            "person": "C",
+            "role": "violao"
+          },
+          {
+            "person": "D",
+            "role": "piano"
+          },
+          {
+            "person": "D",
+            "role": "violao"
+          }
+        ],
+        "value": 1,
+        "reason": "Categoria harmonico: mínimo 1.",
+        "sources": [
+          "fatos:DEMO_BASIC:coberturas:harmonico",
+          "docs/rules.md#rc06"
+        ],
+        "model_target": "restricao:27"
+      },
+      {
+        "id": "DEMO_BASIC:RC06:melodico",
+        "rule": "RC06",
+        "type": "cobertura",
+        "pairs": [
+          {
+            "person": "A",
+            "role": "guitarra"
+          },
+          {
+            "person": "A",
+            "role": "baixo"
+          },
+          {
+            "person": "B",
+            "role": "guitarra"
+          },
+          {
+            "person": "B",
+            "role": "baixo"
+          },
+          {
+            "person": "C",
+            "role": "guitarra"
+          },
+          {
+            "person": "C",
+            "role": "baixo"
+          },
+          {
+            "person": "D",
+            "role": "guitarra"
+          },
+          {
+            "person": "D",
+            "role": "baixo"
+          }
+        ],
+        "value": 1,
+        "reason": "Categoria melodico: mínimo 1.",
+        "sources": [
+          "fatos:DEMO_BASIC:coberturas:melodico",
+          "docs/rules.md#rc06"
+        ],
+        "model_target": "restricao:28"
+      },
+      {
+        "id": "DEMO_BASIC:RC06:ritmo",
+        "rule": "RC06",
+        "type": "cobertura",
+        "pairs": [
+          {
+            "person": "A",
+            "role": "percussao"
+          },
+          {
+            "person": "B",
+            "role": "percussao"
+          },
+          {
+            "person": "C",
+            "role": "percussao"
+          },
+          {
+            "person": "D",
+            "role": "percussao"
+          }
+        ],
+        "value": 1,
+        "reason": "Categoria ritmo: mínimo 1.",
+        "sources": [
+          "fatos:DEMO_BASIC:coberturas:ritmo",
+          "docs/rules.md#rc06"
+        ],
+        "model_target": "restricao:29"
+      },
+      {
+        "id": "DEMO_BASIC:RC06:vocal",
+        "rule": "RC06",
+        "type": "cobertura",
+        "pairs": [
+          {
+            "person": "A",
+            "role": "vocal"
+          },
+          {
+            "person": "B",
+            "role": "vocal"
+          },
+          {
+            "person": "C",
+            "role": "vocal"
+          },
+          {
+            "person": "D",
+            "role": "vocal"
+          }
+        ],
+        "value": 2,
+        "reason": "Categoria vocal: mínimo 2.",
+        "sources": [
+          "fatos:DEMO_BASIC:coberturas:vocal",
+          "docs/rules.md#rc06"
+        ],
+        "model_target": "restricao:30"
+      },
+      {
+        "id": "DEMO_BASIC:RC07:A/percussao",
+        "rule": "RC07",
+        "type": "custo",
+        "pairs": [
+          {
+            "person": "A",
+            "role": "percussao"
+          }
+        ],
+        "value": 0,
+        "reason": "Custo 0 para A/percussao: sem preferência.",
+        "sources": [
+          "scenario:DEMO_BASIC:people:A",
+          "scenario:DEMO_BASIC:competencies:A/percussao",
+          "docs/rules.md#rc07"
+        ],
+        "model_target": "objetivo"
+      },
+      {
+        "id": "DEMO_BASIC:RC07:B/piano",
+        "rule": "RC07",
+        "type": "custo",
+        "pairs": [
+          {
+            "person": "B",
+            "role": "piano"
+          }
+        ],
+        "value": 0,
+        "reason": "Custo 0 para B/piano: sem preferência.",
+        "sources": [
+          "scenario:DEMO_BASIC:people:B",
+          "scenario:DEMO_BASIC:competencies:B/piano",
+          "docs/rules.md#rc07"
+        ],
+        "model_target": "objetivo"
+      },
+      {
+        "id": "DEMO_BASIC:RC07:B/vocal",
+        "rule": "RC07",
+        "type": "custo",
+        "pairs": [
+          {
+            "person": "B",
+            "role": "vocal"
+          }
+        ],
+        "value": 0,
+        "reason": "Custo 0 para B/vocal: sem preferência.",
+        "sources": [
+          "scenario:DEMO_BASIC:people:B",
+          "scenario:DEMO_BASIC:competencies:B/vocal",
+          "docs/rules.md#rc07"
+        ],
+        "model_target": "objetivo"
+      },
+      {
+        "id": "DEMO_BASIC:RC07:C/guitarra",
+        "rule": "RC07",
+        "type": "custo",
+        "pairs": [
+          {
+            "person": "C",
+            "role": "guitarra"
+          }
+        ],
+        "value": 0,
+        "reason": "Custo 0 para C/guitarra: sem preferência.",
+        "sources": [
+          "scenario:DEMO_BASIC:people:C",
+          "scenario:DEMO_BASIC:competencies:C/guitarra",
+          "docs/rules.md#rc07"
+        ],
+        "model_target": "objetivo"
+      },
+      {
+        "id": "DEMO_BASIC:RC07:D/vocal",
+        "rule": "RC07",
+        "type": "custo",
+        "pairs": [
+          {
+            "person": "D",
+            "role": "vocal"
+          }
+        ],
+        "value": 0,
+        "reason": "Custo 0 para D/vocal: sem preferência.",
+        "sources": [
+          "scenario:DEMO_BASIC:people:D",
+          "scenario:DEMO_BASIC:competencies:D/vocal",
+          "docs/rules.md#rc07"
+        ],
+        "model_target": "objetivo"
+      }
+    ]
+  }
+}
